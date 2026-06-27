@@ -1,0 +1,20 @@
+{
+  "name": "reimbursement-portal",
+  "version": "1.0.0",
+  "description": "Local reimbursement claim portal with manager approval and finance export",
+  "type": "commonjs",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node --no-warnings server.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "multer": "^2.2.0"
+  }
+}

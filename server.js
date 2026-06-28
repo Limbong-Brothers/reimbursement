@@ -3,6 +3,7 @@
 const path = require('path');
 const fs = require('fs');
 const crypto = require('crypto');
+const os = require('os');
 const express = require('express');
 const session = require('express-session');
 const multer = require('multer');
@@ -13,7 +14,8 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const HOST = process.env.HOST || '0.0.0.0';
 
-const UPLOAD_DIR = path.join(__dirname, 'uploads');
+// Target the writeable OS temporary directory for serverless runtime compliance
+const UPLOAD_DIR = path.join(os.tmpdir(), 'uploads');
 if (!fs.existsSync(UPLOAD_DIR)) fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 
 // ---------------------------------------------------------------------------
